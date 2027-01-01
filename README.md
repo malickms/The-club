@@ -8,6 +8,6 @@ Petite application web en français.
 
 Projet d'apprentissage : ne pas l'utiliser pour de vrais secrets.
 
-Le lien : https://github.com/malickms/The-club.git
+Le lien : https://malickms.github.io/The-club/
 
 Prototype.
