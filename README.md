@@ -8,4 +8,4 @@ Petite application web en français.
 
 Projet d'apprentissage : ne pas l'utiliser pour de vrais secrets.
 
-Prototype réalisé avec l'aide d'une IA (Claude).
+Prototype.
