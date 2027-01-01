@@ -33,7 +33,7 @@ small,.soft{color:var(--soft)}
 <body>
 <main>
 <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="200" height="200" role="img" aria-label="The Club" style="display:block;margin:0 auto 8px"><defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="512" height="512" rx="112" fill="none"/><g fill="none" stroke="#2dff8a" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke-width="11"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke="#fff" stroke-width="3"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g></g><g fill="none" stroke="#19e0ff" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke-width="11"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke="#fff" stroke-width="3"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g></g><g fill="none" stroke="#ff2bd6" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke-width="11"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke="#fff" stroke-width="3"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g></g><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff" filter="url(#g)">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#fff" opacity=".65">THE CLUB</text></svg></h1>
-<div class="row"><button id="retour" hidden>⬅️ Accueil</button></div>
+<div class="row"><button id="retour" hidden>Accueil</button></div>
 
 <section id="accueil">
   <p class="soft" style="text-align:center">Choisis ton jeu</p>
@@ -44,17 +44,17 @@ small,.soft{color:var(--soft)}
 
 <section id="arnaque" hidden>
   <div class="card"><small id="qnum"></small><h3 id="question"></h3></div>
-  <div class="row"><button class="non" id="oui">🚨 Arnaque</button><button class="on" id="non">✅ Normal</button></div>
+  <div class="row"><button class="non" id="oui">Arnaque</button><button class="on" id="non">✅ Normal</button></div>
   <div class="card" aria-live="polite"><strong id="retourq"></strong><div id="points"></div></div>
-  <div class="row"><button id="apres">➡️ Question suivante</button></div>
+  <div class="row"><button id="apres">Question suivante</button></div>
 </section>
 
 <section id="tribunal" hidden>
   <div class="card"><small id="num"></small><h2 id="affaire"></h2></div>
   <p class="soft">Passez le téléphone : chacun vote à son tour.</p>
-  <div class="row"><button class="non" id="vg">😈 Coupable</button><button class="on" id="vi">😇 Innocent</button></div>
+  <div class="row"><button class="non" id="vg">Coupable</button><button class="on" id="vi">Innocent</button></div>
   <div class="card" aria-live="polite"><div id="score"></div><strong id="verdict"></strong></div>
-  <div class="row"><button id="juger">🔨 Verdict</button><button id="suivant">➡️ Affaire suivante</button></div>
+  <div class="row"><button id="juger">Verdict</button><button id="suivant">Affaire suivante</button></div>
   <label for="neuve">Ajoute ton affaire (sans viser une vraie personne)</label>
   <input id="neuve" maxlength="140" placeholder="Ex : manger la pizza froide">
   <div class="row"><button id="ajouter">➕ Ajouter</button></div>
@@ -68,7 +68,7 @@ small,.soft{color:var(--soft)}
   <div class="row"><button class="on" id="chiffrer">🔒 Chiffrer</button><button id="dechiffrer">🔓 Déchiffrer</button></div>
   <label for="res">Résultat</label>
   <textarea id="res" rows="5" readonly></textarea>
-  <div class="row"><button id="copier">📋 Copier</button></div>
+  <div class="row"><button id="copier">Copier</button></div>
   <p id="info" aria-live="polite"></p>
   <small>Projet pour apprendre : n'y mets pas de vrais mots de passe ni d'informations sensibles.</small>
 </section>
@@ -90,7 +90,7 @@ function draw(){
   $('qnum').textContent=q?'Question '+(s.k+1)+' sur '+quiz.length:'Fin !';
   $('question').textContent=q?q[0]:'Tu as '+s.p+' bonnes réponses sur '+quiz.length+'.';
   $('retourq').textContent=q?s.r:'';$('points').textContent='Points : '+s.p;
-  $('oui').hidden=$('non').hidden=!q;$('apres').textContent=q?'➡️ Question suivante':'🔁 Rejouer';
+  $('oui').hidden=$('non').hidden=!q;$('apres').textContent=q?'Question suivante':'Rejouer';
   document.body.dataset.g=s.tab==='H'?'':s.tab;
   $('accueil').hidden=s.tab!=='H';$('retour').hidden=s.tab==='H';
 }
@@ -103,7 +103,7 @@ $('oui').onclick=()=>rep_(1);$('non').onclick=()=>rep_(0);
 $('apres').onclick=()=>{if(!quiz[s.k]){s.k=0;s.p=0}else if(s.r){s.k++}else{return}s.r='';draw()};
 $('vg').onclick=()=>{s.g++;s.v='';draw()};
 $('vi').onclick=()=>{s.n++;s.v='';draw()};
-$('juger').onclick=()=>{s.v=s.g+s.n===0?'Personne n\'a voté !':s.g>s.n?'🔨 COUPABLE !':s.n>s.g?'🕊️ INNOCENT !':'🤝 Égalité, il faut débattre !';draw()};
+$('juger').onclick=()=>{s.v=s.g+s.n===0?'Personne n\'a voté !':s.g>s.n?'COUPABLE !':s.n>s.g?'INNOCENT !':'Égalité, il faut débattre !';draw()};
 $('suivant').onclick=()=>{s.i++;s.g=s.n=0;s.v='';draw()};
 $('ajouter').onclick=()=>{const t=$('neuve').value.trim();if(!t){s.v='Écris d\'abord ton affaire.';return draw()}
   perso.push(t);try{localStorage.setItem('affaires',JSON.stringify(perso))}catch(e){}
