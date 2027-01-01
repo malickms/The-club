@@ -1,2 +1,11 @@
-# The-club
-Jeux conviviale
+# The Club
+
+Petite application web en français.
+
+- **Tribunal** : on vote « coupable » ou « innocent » sur des affaires absurdes, à tour de rôle sur le même appareil.
+- **Arnaque ou pas ?** : un quiz pour repérer les pièges.
+- **Coffre** : chiffrement et déchiffrement d'un message avec un mot de passe (AES-GCM, clé dérivée avec PBKDF2).
+
+Projet d'apprentissage : ne pas l'utiliser pour de vrais secrets.
+
+Prototype réalisé avec l'aide d'une IA (Claude).

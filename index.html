@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>The Club</title>
+<meta name="claude:search" content="The Club est une petite application en français avec une page d'accueil et trois jeux : un tribunal pour voter sur des affaires absurdes, un quiz pour repérer les arnaques et un coffre qui chiffre et déchiffre des messages avec un mot de passe.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0b0b1c;--card:#15152e;--ink:#f1f4ff;--soft:#b3b8da;--line:#2f3158;--go:#19e0ff;--no:#ff5a6e;color-scheme:dark}
+body[data-g=T]{--bg:#06160f;--card:#0d2619;--line:#1f5c3d;--go:#2dff8a}
+body[data-g=A]{--bg:#061222;--card:#0c1f38;--line:#1d4a78;--go:#19e0ff}
+body[data-g=C]{--bg:#1a0718;--card:#2c0f29;--line:#6b2460;--go:#ff5ad9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 16px 40px}
+h1{margin:0 0 12px;text-align:center}
+button,input,textarea{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:11px 14px;width:100%}
+button{cursor:pointer;font-weight:600}
+.row{display:flex;gap:10px;margin:10px 0}
+.jeu{display:block;width:100%}.jeu h2{margin:8px 0 4px}.jeu span{font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.on{background:var(--go);border-color:var(--go);color:#0b0b1c}
+.non{background:var(--no);border-color:var(--no);color:#0b0b1c}
+body[data-g]:not([data-g=""]) .card,body[data-g]:not([data-g=""]) button{border-color:var(--go);box-shadow:0 0 10px -3px var(--go)}
+#tabT{--go:#2dff8a}#tabA{--go:#19e0ff}#tabC{--go:#ff5ad9}
+#accueil .jeu{border-color:var(--go);box-shadow:0 0 16px -4px var(--go)}
+#accueil h2{color:var(--go)}
+label{display:block;margin:12px 0 4px;color:var(--soft)}
+small,.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="200" height="200" role="img" aria-label="The Club" style="display:block;margin:0 auto 8px"><defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="512" height="512" rx="112" fill="none"/><g fill="none" stroke="#2dff8a" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke-width="11"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke="#fff" stroke-width="3"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g></g><g fill="none" stroke="#19e0ff" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke-width="11"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke="#fff" stroke-width="3"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g></g><g fill="none" stroke="#ff2bd6" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke-width="11"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke="#fff" stroke-width="3"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g></g><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff" filter="url(#g)">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#fff" opacity=".65">THE CLUB</text></svg></h1>
+<div class="row"><button id="retour" hidden>⬅️ Accueil</button></div>
+
+<section id="accueil">
+  <p class="soft" style="text-align:center">Choisis ton jeu</p>
+  <button class="card jeu" id="tabT"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" fill="none" stroke="#2dff8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #2dff8a)"><path d="M32 10v42M16 18h32M22 52h20M16 18L7 36h18ZM48 18l-9 18h18Z"/></svg><h2>Le Tribunal</h2><span class="soft">But : juger des affaires absurdes entre amis. Chacun vote « coupable » ou « innocent », puis le verdict tombe.</span></button>
+  <button class="card jeu" id="tabC"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" fill="none" stroke="#ff5ad9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #ff5ad9)"><rect x="14" y="29" width="36" height="26" rx="6"/><path d="M22 29v-8a10 10 0 0 1 20 0v8M32 39v7"/></svg><h2>Le Coffre secret</h2><span class="soft">But : cacher un message. Chiffre-le avec un mot de passe ; seul quelqu'un qui le connaît peut le lire.</span></button>
+  <button class="card jeu" id="tabA"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" fill="none" stroke="#19e0ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #19e0ff)"><circle cx="27" cy="27" r="17"/><path d="M40 40l14 14"/></svg><h2>Arnaque ou pas ?</h2><span class="soft">But : repérer les pièges. Lis la situation, décide si c'est une arnaque et gagne des points.</span></button>
+</section>
+
+<section id="arnaque" hidden>
+  <div class="card"><small id="qnum"></small><h3 id="question"></h3></div>
+  <div class="row"><button class="non" id="oui">🚨 Arnaque</button><button class="on" id="non">✅ Normal</button></div>
+  <div class="card" aria-live="polite"><strong id="retourq"></strong><div id="points"></div></div>
+  <div class="row"><button id="apres">➡️ Question suivante</button></div>
+</section>
+
+<section id="tribunal" hidden>
+  <div class="card"><small id="num"></small><h2 id="affaire"></h2></div>
+  <p class="soft">Passez le téléphone : chacun vote à son tour.</p>
+  <div class="row"><button class="non" id="vg">😈 Coupable</button><button class="on" id="vi">😇 Innocent</button></div>
+  <div class="card" aria-live="polite"><div id="score"></div><strong id="verdict"></strong></div>
+  <div class="row"><button id="juger">🔨 Verdict</button><button id="suivant">➡️ Affaire suivante</button></div>
+  <label for="neuve">Ajoute ton affaire (sans viser une vraie personne)</label>
+  <input id="neuve" maxlength="140" placeholder="Ex : manger la pizza froide">
+  <div class="row"><button id="ajouter">➕ Ajouter</button></div>
+</section>
+
+<section id="coffre" hidden>
+  <label for="msg">Message (normal ou chiffré)</label>
+  <textarea id="msg" rows="4"></textarea>
+  <label for="mdp">Mot de passe secret</label>
+  <input id="mdp" type="password" autocomplete="off">
+  <div class="row"><button class="on" id="chiffrer">🔒 Chiffrer</button><button id="dechiffrer">🔓 Déchiffrer</button></div>
+  <label for="res">Résultat</label>
+  <textarea id="res" rows="5" readonly></textarea>
+  <div class="row"><button id="copier">📋 Copier</button></div>
+  <p id="info" aria-live="polite"></p>
+  <small>Projet pour apprendre : n'y mets pas de vrais mots de passe ni d'informations sensibles.</small>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const base=["L'ananas sur la pizza", "Dormir avec des chaussettes", "Mettre le lait avant les céréales", "Dire « j'arrive » alors qu'on est encore au lit", "Manger le dernier morceau sans demander", "Répondre « ok » à un long message", "Parler pendant tout un film", "Mettre le réveil toutes les 5 minutes", "Laisser la porte du frigo ouverte", "Chanter faux sous la douche", "Envoyer 12 messages au lieu d'un seul", "Laisser un vocal de 4 minutes", "Lire un message et ne pas répondre", "Mettre du ketchup sur les pâtes", "Croquer directement dans la tablette de chocolat", "Ne pas remplacer le rouleau de papier toilette", "Raconter la fin d'une série", "Garder une bouteille presque vide au frigo", "Dire « dernière partie » cinq fois de suite", "Accuser la connexion après avoir perdu", "Prendre la meilleure place du canapé", "Se lever et perdre sa place", "Mettre ses écouteurs pour ne pas répondre", "Rire avant d'avoir fini sa blague", "Manger des frites dans l'assiette d'un autre", "Porter un short quand il pleut", "Arriver en retard avec une boisson à la main", "Envoyer « tu dors ? » à 3 h du matin", "Écrire TOUT EN MAJUSCULES", "Mettre un emoji à chaque mot", "Mâcher bruyamment", "Laisser 99 notifications non lues", "Avoir 40 onglets ouverts", "Charger son téléphone à 80 % et le débrancher", "Laisser son téléphone tomber à 1 %", "Couper un sandwich en carrés et pas en triangles", "Mettre du sucre dans le riz", "Boire directement à la bouteille familiale", "Commencer un jeu sans lire les règles", "Tricher au jeu de cartes « pour rire »", "Quitter la partie quand on perd", "Dire « c'est pas moi » avant toute question", "Faire semblant d'avoir compris", "Oublier un anniversaire puis dire qu'on préparait une surprise", "Mettre la musique sans demander l'avis des autres", "Zapper une chanson au milieu du refrain", "Manger des céréales au dîner", "Mettre de la glace dans un chocolat chaud", "Porter des lunettes de soleil à l'intérieur", "Dire « j'ai presque fini » sans avoir commencé", "Faire ses devoirs le dimanche soir", "Répéter la blague d'un autre plus fort", "Garder les cartons « au cas où »", "Appeler au lieu d'envoyer un message", "Laisser les lumières allumées partout", "Prendre 30 photos identiques", "Se réveiller 2 minutes avant le réveil et se rendormir", "Mettre le pain au frigo"];
+let perso=[];try{perso=JSON.parse(localStorage.getItem('affaires'))||[]}catch(e){}
+let s={tab:'H',i:0,g:0,n:0,v:'',k:0,p:0,r:''};
+const quiz=[["SMS : « Votre colis est bloqué. Payez 1,99 € via ce lien. »", 1, "Un faux frais de livraison sert à voler la carte bancaire. Vérifie sur le site officiel du transporteur."], ["Un e-mail de « ta banque » demande ton code secret pour débloquer ton compte.", 1, "Une banque ne demande jamais ton code secret par message."], ["Ta mère te demande de vive voix d'acheter du pain.", 0, "Une demande simple, faite en face par une personne que tu connais."], ["« Salut c'est maman, j'ai changé de numéro. Envoie 50 € vite. »", 1, "Rappelle l'ancien numéro avant de faire quoi que ce soit."], ["Au téléphone, un « technicien » dit que ton ordinateur est infecté et veut le contrôler.", 1, "Raccroche : c'est un faux support technique."], ["Ton téléphone propose une mise à jour dans ses réglages.", 0, "Une mise à jour faite depuis les réglages protège ton appareil."], ["Offre d'emploi : « 500 € par jour pour aimer des vidéos. Payez 20 € d'inscription. »", 1, "Un vrai travail ne te fait pas payer pour commencer."], ["Une inconnue très gentille en ligne demande bientôt de l'argent pour une urgence.", 1, "C'est l'arnaque aux sentiments."], ["La bibliothèque où tu es inscrit te rappelle au guichet de rendre un livre.", 0, "Information attendue, donnée sur place, sans paiement suspect."], ["« Investissez 100 €, recevez 1 000 € en une semaine, sans risque ! »", 1, "Un gain énorme et garanti, ça n'existe pas."], ["Un QR code collé par-dessus un autre sur un parcmètre.", 1, "Il peut mener vers une fausse page de paiement."], ["Tu te connectes à un site et il envoie le code de vérification que tu viens de demander.", 0, "Tu es à l'origine de la demande. Ne donne ce code à personne."], ["« Amende impayée ! Réglez dans l'heure ici ou elle sera triplée. »", 1, "L'urgence et le lien sont des signaux d'alerte. Passe par le site officiel."], ["Un vendeur demande un paiement par carte cadeau.", 1, "Les cartes cadeaux sont très utilisées par les escrocs."], ["Un commerçant te remet un ticket après ton achat.", 0, "C'est la preuve normale de ton achat."]];
+function draw(){
+  const all=base.concat(perso);s.i%=all.length;
+  $('num').textContent='Affaire n°'+(s.i+1)+' sur '+all.length;
+  $('affaire').textContent=all[s.i];
+  $('score').textContent='Coupable : '+s.g+' · Innocent : '+s.n;
+  $('verdict').textContent=s.v;
+  $('tribunal').hidden=s.tab!=='T';$('coffre').hidden=s.tab!=='C';
+  const q=quiz[s.k];$('arnaque').hidden=s.tab!=='A';
+  $('qnum').textContent=q?'Question '+(s.k+1)+' sur '+quiz.length:'Fin !';
+  $('question').textContent=q?q[0]:'Tu as '+s.p+' bonnes réponses sur '+quiz.length+'.';
+  $('retourq').textContent=q?s.r:'';$('points').textContent='Points : '+s.p;
+  $('oui').hidden=$('non').hidden=!q;$('apres').textContent=q?'➡️ Question suivante':'🔁 Rejouer';
+  document.body.dataset.g=s.tab==='H'?'':s.tab;
+  $('accueil').hidden=s.tab!=='H';$('retour').hidden=s.tab==='H';
+}
+$('tabT').onclick=()=>{s.tab='T';draw()};
+$('tabC').onclick=()=>{s.tab='C';draw()};
+$('retour').onclick=()=>{s.tab='H';draw()};
+$('tabA').onclick=()=>{s.tab='A';draw()};
+function rep_(x){const q=quiz[s.k];if(!q||s.r)return;const ok=x===q[1];if(ok)s.p++;s.r=(ok?'Bravo ! ':'Raté ! ')+q[2];draw()}
+$('oui').onclick=()=>rep_(1);$('non').onclick=()=>rep_(0);
+$('apres').onclick=()=>{if(!quiz[s.k]){s.k=0;s.p=0}else if(s.r){s.k++}else{return}s.r='';draw()};
+$('vg').onclick=()=>{s.g++;s.v='';draw()};
+$('vi').onclick=()=>{s.n++;s.v='';draw()};
+$('juger').onclick=()=>{s.v=s.g+s.n===0?'Personne n\'a voté !':s.g>s.n?'🔨 COUPABLE !':s.n>s.g?'🕊️ INNOCENT !':'🤝 Égalité, il faut débattre !';draw()};
+$('suivant').onclick=()=>{s.i++;s.g=s.n=0;s.v='';draw()};
+$('ajouter').onclick=()=>{const t=$('neuve').value.trim();if(!t){s.v='Écris d\'abord ton affaire.';return draw()}
+  perso.push(t);try{localStorage.setItem('affaires',JSON.stringify(perso))}catch(e){}
+  $('neuve').value='';s.i=base.length+perso.length-1;s.g=s.n=0;s.v='';draw()};
+
+async function cle(mdp,sel){
+  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(mdp),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:600000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function action(chiffre){
+  const chiffreOk=t=>/^[A-Za-z0-9+\/]{60,}={0,2}$/.test(t.replace(/\s/g,''));
+  if(!chiffre&&!chiffreOk($('msg').value)&&chiffreOk($('res').value))$('msg').value=$('res').value;
+  const msg=$('msg').value,mdp=$('mdp').value;$('res').value='';
+  if(!msg||!mdp){$('info').textContent='Il faut un message et un mot de passe.';return}
+  $('info').textContent='Calcul en cours…';
+  try{
+    if(chiffre){
+      const sel=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(mdp,sel),new TextEncoder().encode(msg)));
+      let b='';for(const o of [...sel,...iv,...c])b+=String.fromCharCode(o);
+      $('res').value=btoa(b);$('info').textContent='Message chiffré ✅';
+    }else{
+      const d=Uint8Array.from(atob(msg.replace(/\s/g,'')),x=>x.charCodeAt(0));
+      const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await cle(mdp,d.slice(0,16)),d.slice(28));
+      $('res').value=new TextDecoder().decode(p);$('info').textContent='Message déchiffré ✅';
+    }
+  }catch(e){$('info').textContent=chiffre?'Le chiffrement a échoué.':'Impossible : mauvais mot de passe ou message abîmé.'}
+}
+$('chiffrer').onclick=()=>action(true);
+$('dechiffrer').onclick=()=>action(false);
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('res').value);$('info').textContent='Copié ✅'}catch(e){$('res').select();$('info').textContent='Sélectionné : copie-le à la main.'}};
+
+function start(d){if(d&&d.s){s=d.s;$('msg').value=d.msg||'';$('neuve').value=d.neuve||''}draw()}
+window.claude?.hot?.snapshot?.(()=>({s,msg:$('msg').value,neuve:$('neuve').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
