@@ -10,4 +10,5 @@ Projet d'apprentissage : ne pas l'utiliser pour de vrais secrets.
 
 Le lien : [https://malickms.github.io/The-club/](https://malickms.github.io/The-club/)
 
+admin mdp : punch-volcan-iguane-6445
 Prototype.
