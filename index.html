@@ -5,27 +5,34 @@
 <title>The Club</title>
 <meta name="claude:search" content="The Club est une petite application en français avec une page d'accueil et trois jeux : un tribunal pour voter sur des affaires absurdes, un quiz pour repérer les arnaques et un coffre qui chiffre et déchiffre des messages avec un mot de passe.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#0b0b1c;--card:#15152e;--ink:#f1f4ff;--soft:#b3b8da;--line:#2f3158;--go:#19e0ff;--no:#ff5a6e;color-scheme:dark}
-body[data-g=T]{--bg:#06160f;--card:#0d2619;--line:#1f5c3d;--go:#2dff8a}
-body[data-g=A]{--bg:#061222;--card:#0c1f38;--line:#1d4a78;--go:#19e0ff}
-body[data-g=C]{--bg:#1a0718;--card:#2c0f29;--line:#6b2460;--go:#ff5ad9}
+:root{--bg:#090a14;--ink:#f4f6ff;--soft:#a4abcd;--go:#8b7bff;--no:#ff5a72;color-scheme:dark}
+body[data-g=tribunal]{--go:#2dff9a}body[data-g=arnaque]{--go:#2fd6ff}body[data-g=coffre]{--go:#ff62d6}
+#tabT{--go:#2dff9a}#tabA{--go:#2fd6ff}#tabC{--go:#ff62d6}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:480px;margin:auto;padding:20px 16px 40px}
-h1{margin:0 0 12px;text-align:center}
-button,input,textarea{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:11px 14px;width:100%}
-button{cursor:pointer;font-weight:600}
-.row{display:flex;gap:10px;margin:10px 0}
-.jeu{display:block;width:100%}.jeu h2{margin:8px 0 4px}.jeu span{font-weight:400}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
-.on{background:var(--go);border-color:var(--go);color:#0b0b1c}
-.non{background:var(--no);border-color:var(--no);color:#0b0b1c}
-body[data-g]:not([data-g=""]) .card,body[data-g]:not([data-g=""]) button{border-color:var(--go);box-shadow:0 0 10px -3px var(--go)}
-#tabT{--go:#2dff8a}#tabA{--go:#19e0ff}#tabC{--go:#ff5ad9}
-#accueil .jeu{border-color:var(--go);box-shadow:0 0 16px -4px var(--go)}
-#accueil h2{color:var(--go)}
-label{display:block;margin:12px 0 4px;color:var(--soft)}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -120px,color-mix(in srgb,var(--go) 26%,transparent),transparent 70%),var(--bg) fixed;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 18px 48px}
+section{animation:entre .35s ease both}@keyframes entre{from{opacity:0;transform:translateY(8px)}}
+h1{margin:0 0 8px;text-align:center}
+h2{font-size:1.35rem;letter-spacing:-.01em;margin:18px 0 10px}
+.titre{font-size:1.9rem;text-align:center;color:var(--ink);margin:4px 0 20px}
+.titre::after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--go);margin:10px auto 0;box-shadow:0 0 14px var(--go)}
+button,input,textarea{font:inherit;color:inherit;width:100%;border-radius:14px;border:1px solid #ffffff1c;background:#ffffff0a;padding:13px 16px}
+input:focus,textarea:focus{outline:none;border-color:var(--go);box-shadow:0 0 0 3px color-mix(in srgb,var(--go) 25%,transparent)}
+button{cursor:pointer;font-weight:600;transition:transform .15s,border-color .15s,background .15s}
+button:hover{transform:translateY(-2px);border-color:var(--go);background:color-mix(in srgb,var(--go) 12%,transparent)}
+button:active{transform:scale(.98)}button:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.on,.non{border:0;color:#090a14}.on,.on:hover{background:var(--go)}.non,.non:hover{background:var(--no)}
+.haut,.versCoffre{background:none;border:0;color:var(--soft);font-weight:500}
+.row{display:flex;gap:10px;margin:12px 0}
+.card{background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff17;border-radius:22px;padding:22px;margin:14px 0;text-align:center;box-shadow:0 18px 40px -24px #000}
+.jeu{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:center;text-align:left;padding:20px;border-color:color-mix(in srgb,var(--go) 35%,transparent)}
+.jeu svg{grid-row:span 2;width:64px;height:64px}.jeu h2{margin:0 0 4px;font-size:1.2rem}.jeu span{font-weight:400;font-size:.9rem;color:var(--soft)}
+.aide{text-align:left}
+details{margin-top:24px}summary{cursor:pointer;color:var(--soft);padding:8px 0}
+body:not([data-g=accueil]) h1{display:none}
+label{display:block;margin:14px 0 6px;color:var(--soft);font-size:.9rem}
 small,.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -33,7 +40,7 @@ small,.soft{color:var(--soft)}
 <body>
 <main>
 <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="200" height="200" role="img" aria-label="The Club" style="display:block;margin:0 auto 8px"><defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="512" height="512" rx="112" fill="none"/><g fill="none" stroke="#2dff8a" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke-width="11"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g><g stroke="#fff" stroke-width="3"><path d="M256 75v120M205 98h102M230 198h52M205 98l-30 60h60ZM307 98l-30 60h60Z"/><path d="M175 158q30 30 60 0M277 158q30 30 60 0"/></g></g><g fill="none" stroke="#19e0ff" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke-width="11"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g><g stroke="#fff" stroke-width="3"><circle cx="143" cy="272" r="45"/><path d="M176 305l38 38"/></g></g><g fill="none" stroke="#ff2bd6" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="26" opacity=".55" filter="url(#g)"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke-width="11"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g><g stroke="#fff" stroke-width="3"><rect x="322" y="276" width="96" height="72" rx="14"/><path d="M341 276v-24a29 29 0 0 1 58 0v24M370 303v20"/></g></g><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff" filter="url(#g)">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#19e0ff">THE CLUB</text><text x="256" y="430" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#fff" opacity=".65">THE CLUB</text></svg></h1>
-<div class="row"><button id="retour" hidden>Accueil</button></div>
+
 
 <section id="accueil">
   <p class="soft" style="text-align:center">Choisis ton jeu</p>
@@ -43,13 +50,16 @@ small,.soft{color:var(--soft)}
 </section>
 
 <section id="arnaque" hidden>
+  <h2 class="titre">Arnaque ou pas ?</h2>
   <div class="card"><small id="qnum"></small><h3 id="question"></h3></div>
-  <div class="row"><button class="non" id="oui">Arnaque</button><button class="on" id="non">✅ Normal</button></div>
+  <div class="row"><button class="non" id="oui">Arnaque</button><button class="on" id="non">Normal</button></div>
   <div class="card" aria-live="polite"><strong id="retourq"></strong><div id="points"></div></div>
   <div class="row"><button id="apres">Question suivante</button></div>
+  <div class="row"><button class="haut">‹ Accueil</button></div>
 </section>
 
 <section id="tribunal" hidden>
+  <h2 class="titre">Le Tribunal</h2>
   <div class="card"><small id="num"></small><h2 id="affaire"></h2></div>
   <p class="soft">Passez le téléphone : chacun vote à son tour.</p>
   <div class="row"><button class="non" id="vg">Coupable</button><button class="on" id="vi">Innocent</button></div>
@@ -57,21 +67,89 @@ small,.soft{color:var(--soft)}
   <div class="row"><button id="juger">Verdict</button><button id="suivant">Affaire suivante</button></div>
   <label for="neuve">Ajoute ton affaire (sans viser une vraie personne)</label>
   <input id="neuve" maxlength="140" placeholder="Ex : manger la pizza froide">
-  <div class="row"><button id="ajouter">➕ Ajouter</button></div>
+  <div class="row"><button id="ajouter">Ajouter</button></div>
+  <div class="row"><button class="haut">‹ Accueil</button></div>
 </section>
 
 <section id="coffre" hidden>
+  <h2 class="titre">Le Coffre secret</h2>
+
+  <div id="menuC">
+  <div class="card aide"><strong>À quoi ça sert ?</strong><br>À cacher un message : seul quelqu'un qui connaît le mot de passe peut le lire.<br>1. Écris ton message et un mot de passe.<br>2. Appuie sur « Chiffrer » et envoie le résultat à ton ami.<br>3. Il le colle, tape le même mot de passe et appuie sur « Déchiffrer ».</div>
+  <div class="row"><button class="on" data-va="creer-chasse">Chiffrer un indice (créer une chasse)</button></div>
+  <div class="row"><button data-va="ami">Déchiffrer et gagner</button></div>
+  <div class="row"><button data-va="message">Chiffrer ou déchiffrer un message</button></div>
+  </div>
+
+  <div id="ami" hidden>
+  <h2>Déchiffre et gagne</h2>
+  <p class="soft">7 énigmes sont déjà prêtes. Trouve la réponse à l'énigme : c'est le mot de passe. Le premier qui déchiffre gagne.</p>
+  <div class="card"><small id="snum">Énigme 1 sur 7</small><p><strong id="enonce">« Je suis toujours devant toi, mais tu ne peux jamais me voir. »</strong></p><small id="sind"></small></div>
+  <label for="code">Texte chiffré de la chasse (colle ici celui d'un ami)</label>
+  <textarea id="code" rows="3">MsXd3Cw7oxKzkwFcthCMCFTLl8R69YWe2v9j67Iajk7D7cBKa3Ul8P0G5LzkmVHFJAb9mrenQ97Oxv4ei8Je7nzLm2WVvPkNmD2gfejY2Q1RO0AKHoEaVbXkRAoY1ORCZg==</textarea>
+  <label for="rep">Ta réponse à l'énigme (un mot)</label>
+  <input id="rep" autocomplete="off" autocapitalize="off">
+  <div class="row"><button class="on" id="ouvrir">Déchiffrer</button><button id="saide">Indice</button></div>
+  <div class="card" aria-live="polite" id="gain">Le coffre est fermé.</div>
+  <div class="row"><button class="on" id="ssuite" hidden>Énigme suivante</button></div>
+  <div class="row"><button class="versCoffre">‹ Coffre secret</button></div>
+  </div>
+
+  <div id="creer-chasse" hidden>
+  <h2>Crée ta chasse</h2>
+  <label for="enigme">Ton énigme</label>
+  <input id="enigme" maxlength="200" placeholder="Ex : Je suis vert, j'ai quatre feuilles et je porte chance.">
+  <label for="solution">La réponse (un mot, que tu ne publies pas)</label>
+  <input id="solution" autocomplete="off" autocapitalize="off" placeholder="Ex : trefle">
+  <label for="prix">L'indice ou la récompense cachée</label>
+  <input id="prix" maxlength="200" placeholder="Ex : Bravo, tu gagnes le rôle Détective !">
+  <div class="row"><button id="creer">Chiffrer mon indice</button></div>
+  <textarea id="annonce" rows="6" readonly aria-label="Message à partager"></textarea>
+  <div class="row"><button id="ici">▶️ Jouer sur ce téléphone</button><button id="copier2">Copier pour envoyer</button></div>
+  <small>Envoie-le par SMS, messagerie ou Discord, ou passe le téléphone à un ami.</small>
+  <p id="info2" aria-live="polite"></p>
+
+  <div class="row"><button class="versCoffre">‹ Coffre secret</button></div>
+  </div>
+
+  <div id="message" hidden>
+  <h2>Chiffrer ou déchiffrer</h2>
   <label for="msg">Message (normal ou chiffré)</label>
   <textarea id="msg" rows="4"></textarea>
   <label for="mdp">Mot de passe secret</label>
   <input id="mdp" type="password" autocomplete="off">
-  <div class="row"><button class="on" id="chiffrer">🔒 Chiffrer</button><button id="dechiffrer">🔓 Déchiffrer</button></div>
+  <div class="row"><button class="on" id="chiffrer">Chiffrer</button><button id="dechiffrer">Déchiffrer</button></div>
   <label for="res">Résultat</label>
   <textarea id="res" rows="5" readonly></textarea>
   <div class="row"><button id="copier">Copier</button></div>
   <p id="info" aria-live="polite"></p>
   <small>Projet pour apprendre : n'y mets pas de vrais mots de passe ni d'informations sensibles.</small>
+  <div class="row"><button class="versCoffre">‹ Coffre secret</button></div>
+  </div>
+
+  <div class="row"><button class="haut">‹ Accueil</button></div>
 </section>
+<section id="admin" hidden>
+  <h2 class="titre">Administrateur</h2>
+  <div id="porte">
+  <label for="amdp">Mot de passe administrateur</label>
+  <input id="amdp" type="password" autocomplete="off">
+  <div class="row"><button id="aok">Entrer</button></div>
+  <p id="amsg" aria-live="polite"></p>
+  </div>
+  <div id="atelier" hidden>
+  <div class="card aide"><strong>Réponses de la chasse</strong><div id="areps" style="white-space:pre-line"></div></div>
+  <div class="card aide"><strong>Réponses du quiz</strong><div id="aquiz" style="white-space:pre-line"></div></div>
+  <h2>Dépannage (sur cet appareil)</h2>
+  <label for="anum">Aller à l'énigme numéro</label>
+  <input id="anum" type="number" min="1" max="7" value="1">
+  <div class="row"><button id="aller-e">Y aller</button><button id="araz">Remettre la chasse à zéro</button></div>
+  <div class="row"><button id="aquizraz">Remettre le quiz à zéro</button><button id="acases">Effacer mes affaires ajoutées</button></div>
+  <p id="amsg2" aria-live="polite"></p>
+  </div>
+  <div class="row"><button class="haut">‹ Accueil</button></div>
+</section>
+<p style="text-align:center"><a href="#admin" style="color:var(--soft);font-size:.8rem">Admin</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -85,19 +163,29 @@ function draw(){
   $('affaire').textContent=all[s.i];
   $('score').textContent='Coupable : '+s.g+' · Innocent : '+s.n;
   $('verdict').textContent=s.v;
-  $('tribunal').hidden=s.tab!=='T';$('coffre').hidden=s.tab!=='C';
-  const q=quiz[s.k];$('arnaque').hidden=s.tab!=='A';
+
+
+  const q=quiz[s.k];
   $('qnum').textContent=q?'Question '+(s.k+1)+' sur '+quiz.length:'Fin !';
   $('question').textContent=q?q[0]:'Tu as '+s.p+' bonnes réponses sur '+quiz.length+'.';
   $('retourq').textContent=q?s.r:'';$('points').textContent='Points : '+s.p;
   $('oui').hidden=$('non').hidden=!q;$('apres').textContent=q?'Question suivante':'Rejouer';
-  document.body.dataset.g=s.tab==='H'?'':s.tab;
-  $('accueil').hidden=s.tab!=='H';$('retour').hidden=s.tab==='H';
+
 }
-$('tabT').onclick=()=>{s.tab='T';draw()};
-$('tabC').onclick=()=>{s.tab='C';draw()};
-$('retour').onclick=()=>{s.tab='H';draw()};
-$('tabA').onclick=()=>{s.tab='A';draw()};
+const pages=['accueil','tribunal','arnaque','coffre','admin'];
+function page(){
+  const h=location.hash.slice(1),sous=['ami','creer-chasse','message'],p=sous.includes(h)?'coffre':pages.includes(h)?h:'accueil';
+  $('menuC').hidden=sous.includes(h);for(const id of sous)$(id).hidden=id!==h;
+  for(const id of pages)$(id).hidden=id!==p;
+  document.body.dataset.g=p;window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',page);
+document.querySelectorAll('[data-va]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.va});
+document.querySelectorAll('.versCoffre').forEach(b=>b.onclick=()=>{location.hash='coffre'});
+$('tabT').onclick=()=>{location.hash='tribunal'};
+$('tabC').onclick=()=>{location.hash='coffre'};
+document.querySelectorAll('.haut').forEach(b=>b.onclick=()=>{location.hash='accueil'});
+$('tabA').onclick=()=>{location.hash='arnaque'};
 function rep_(x){const q=quiz[s.k];if(!q||s.r)return;const ok=x===q[1];if(ok)s.p++;s.r=(ok?'Bravo ! ':'Raté ! ')+q[2];draw()}
 $('oui').onclick=()=>rep_(1);$('non').onclick=()=>rep_(0);
 $('apres').onclick=()=>{if(!quiz[s.k]){s.k=0;s.p=0}else if(s.r){s.k++}else{return}s.r='';draw()};
@@ -113,6 +201,18 @@ async function cle(mdp,sel){
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(mdp),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:600000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
+async function chiffrer(texte,mdp){
+  const sel=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(mdp,sel),new TextEncoder().encode(texte)));
+  let b='';for(const o of [...sel,...iv,...c])b+=String.fromCharCode(o);
+  return btoa(b);
+}
+async function dechiffrer(code,mdp){
+  const d=Uint8Array.from(atob(code.replace(/\s/g,'')),x=>x.charCodeAt(0));
+  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await cle(mdp,d.slice(0,16)),d.slice(28));
+  return new TextDecoder().decode(p);
+}
+const simple=t=>t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 async function action(chiffre){
   const chiffreOk=t=>/^[A-Za-z0-9+\/]{60,}={0,2}$/.test(t.replace(/\s/g,''));
   if(!chiffre&&!chiffreOk($('msg').value)&&chiffreOk($('res').value))$('msg').value=$('res').value;
@@ -120,24 +220,67 @@ async function action(chiffre){
   if(!msg||!mdp){$('info').textContent='Il faut un message et un mot de passe.';return}
   $('info').textContent='Calcul en cours…';
   try{
-    if(chiffre){
-      const sel=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-      const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(mdp,sel),new TextEncoder().encode(msg)));
-      let b='';for(const o of [...sel,...iv,...c])b+=String.fromCharCode(o);
-      $('res').value=btoa(b);$('info').textContent='Message chiffré ✅';
-    }else{
-      const d=Uint8Array.from(atob(msg.replace(/\s/g,'')),x=>x.charCodeAt(0));
-      const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},await cle(mdp,d.slice(0,16)),d.slice(28));
-      $('res').value=new TextDecoder().decode(p);$('info').textContent='Message déchiffré ✅';
-    }
+    $('res').value=await(chiffre?chiffrer(msg,mdp):dechiffrer(msg,mdp));
+    $('info').textContent=chiffre?'Message chiffré ':'Message déchiffré ';
   }catch(e){$('info').textContent=chiffre?'Le chiffrement a échoué.':'Impossible : mauvais mot de passe ou message abîmé.'}
 }
+$('ouvrir').onclick=async()=>{
+  const code=$('code').value,mienne=deLaSerie();let r=simple($('rep').value);
+  if(mienne)r=r.replace(/^(un |une |le |la |les |l'|l’)/,'');
+  if(!code.trim()||!r){$('gain').textContent='Il faut le texte chiffré et ta réponse.';return}
+  $('gain').textContent='Ouverture…';
+  try{const m=await dechiffrer(code,r);if($('code').value!==code)return;$('gain').textContent='Bravo, coffre ouvert ! '+(mienne&&n>0?'Énigme '+(n+1)+' réussie.':m);
+    $('ssuite').hidden=false;$('ssuite').textContent=!mienne?'Revenir aux énigmes':n+1<serie.length?'Énigme suivante':'Recommencer'
+    if(!mienne)n=(n+serie.length-1)%serie.length}
+  catch(e){$('gain').textContent='Raté ! Vérifie ta réponse et le texte chiffré.'}
+};
+$('creer').onclick=async()=>{
+  const e=$('enigme').value.trim(),r=simple($('solution').value),p=$('prix').value.trim();
+  $('annonce').value='';
+  if(!e||!r||!p){$('info2').textContent="Remplis l'énigme, la réponse et la récompense.";return}
+  try{
+    const c=await chiffrer(p,r);
+    $('annonce').value='CHASSE AU CODE\nÉnigme : « '+e+' »\nTrouve la réponse (un mot) et déchiffre dans The Club. Le premier qui déchiffre gagne !\nTexte chiffré :\n'+c;
+    $('info2').textContent='Message prêt ';
+  }catch(x){$('info2').textContent='La préparation a échoué.'}
+};
+$('ici').onclick=()=>{const a=$('annonce').value;if(!a){$('info2').textContent="Prépare d'abord ta chasse.";return}
+  $('code').value=a.split('\n').pop();$('enonce').textContent='« '+$('enigme').value.trim()+' »';$('rep').value='';
+  $('gain').textContent='Le coffre est fermé.';$('solution').value='';$('prix').value='';$('annonce').value='';location.hash='ami'};
+$('copier2').onclick=async()=>{try{await navigator.clipboard.writeText($('annonce').value);$('info2').textContent='Copié '}catch(e){$('annonce').select();$('info2').textContent='Sélectionné : copie-le à la main.'}};
 $('chiffrer').onclick=()=>action(true);
 $('dechiffrer').onclick=()=>action(false);
-$('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('res').value);$('info').textContent='Copié ✅'}catch(e){$('res').select();$('info').textContent='Sélectionné : copie-le à la main.'}};
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('res').value);$('info').textContent='Copié '}catch(e){$('res').select();$('info').textContent='Sélectionné : copie-le à la main.'}};
 
-function start(d){if(d&&d.s){s=d.s;$('msg').value=d.msg||'';$('neuve').value=d.neuve||''}draw()}
-window.claude?.hot?.snapshot?.(()=>({s,msg:$('msg').value,neuve:$('neuve').value}));
+const serie=[["Je suis toujours devant toi, mais tu ne peux jamais me voir.", "Pense à demain.", "MsXd3Cw7oxKzkwFcthCMCFTLl8R69YWe2v9j67Iajk7D7cBKa3Ul8P0G5LzkmVHFJAb9mrenQ97Oxv4ei8Je7nzLm2WVvPkNmD2gfejY2Q1RO0AKHoEaVbXkRAoY1ORCZg=="], ["Plus on m'en enlève, plus je deviens grand. Qui suis-je ?", "C'est la chose qui se creuse.", "E98jDv/2slyyp1bbdCHSOL7l/jJV6C4v0gVOKdA0dz+Uzu5ym1reE+r5rPtnD71Cny9sqk9OuVKoqQINiX3p"], ["J'ai des villes sans maisons, des forêts sans arbres et des rivières sans eau.", "On me déplie pour ne pas se perdre.", "I4MZ6cb/g01szV80O0OLTnnKZASiV/YwN/KIxHFsnPNOt4BfRkP5jPivL3e9YLMMxD31aEimBtjiapG/bTSJ"], ["Je n'ai pas de bouche, mais je répète ce que tu cries dans la montagne.", "Un son qui revient.", "MrxAOgQX8ytddBvP8iNmbZG3v6EAI1qJV3ishloI3ghoWjOXeFAkR0FJ9e69XXCzjQxKU5UKF+0fhQqeT1ce"], ["Plus je sèche, plus je deviens mouillée. Qui suis-je ?", "On me trouve près de la douche.", "nLmJ0C7CO55AaHD3fulRy/LXAAgP1URcVX+izQpYH+a8dzoJVv/MzyUt1KKdcsSYWRVvmZ7dJ0vSAicKAaY0"], ["Code secret : VHFXULWH. Chaque lettre a avancé de 3 places dans l'alphabet.", "Recule de 3 : V devient S.", "7GMhylmK6E9zUYKUsvrvlG3AfbCiOv4iOR8QO3IeXmdkrjAuOUVWN6Xs9qScVsZmMJph1pElilns0NpNz5/6"], ["Message d'ordinateur : 01000011 01001100 01010101 01000010", "Chaque groupe est une lettre (ASCII) : 01000001 = A.", "SNyImvjVwl5ehiDT+H6sjk6AcYrlZ/ogkvPuZ65nbtiVlZ2VKrVFz9+yc0NO20ci2+2VIa7A7Xsx2/sS1BWr"]];
+let n=0;try{n=Math.min(Math.max(parseInt(localStorage.getItem('chasse'))||0,0),serie.length-1)}catch(e){}
+const deLaSerie=()=>$('code').value.trim()===serie[n][2];
+function enigme(){
+  $('code').value=serie[n][2];$('enonce').textContent='« '+serie[n][0].replace(/^« | »$/g,'')+' »';
+  $('snum').textContent='Énigme '+(n+1)+' sur '+serie.length;$('sind').textContent='';$('rep').value='';
+  $('gain').textContent='Le coffre est fermé.';$('ssuite').hidden=true;
+}
+$('saide').onclick=()=>{$('sind').textContent=deLaSerie()?'Indice : '+serie[n][1]:'Demande un indice à ton ami.'};
+$('ssuite').onclick=()=>{n=(n+1)%serie.length;try{localStorage.setItem('chasse',n)}catch(e){}enigme()};
+$('code').addEventListener('input',()=>{$('ssuite').hidden=true;$('sind').textContent='';$('gain').textContent='Le coffre est fermé.';
+  if(deLaSerie()){enigme()}else{$('snum').textContent="Chasse d'un ami";$('enonce').textContent="L'énigme se trouve dans son message."}});
+enigme();
+const COFFRE_ADMIN='8lW0pMy+SZKqnGhGm9g6hrVglDqWd/QXgB9/kGoDTCCI0X7h1nVyFrjBwVXvR4O5UdKpiY7dMPEpJ2knb8SStV4pK4ddxcwi//FO0q8OizOc9gXdrB8+svbr0+NMRVEWCvU9KcYBmCvau7rghqXBBILY4bVAgEzZgsQMSLahYRuCRy+0qKiK66s2p+bEOMaLwiQc0TY8EHKHqbzHJuqj9br/npq2Ck8mXh6pAUcd';
+$('aok').onclick=async()=>{
+  $('amsg').textContent='Vérification…';
+  try{
+    $('areps').textContent=await dechiffrer(COFFRE_ADMIN,$('amdp').value.trim());
+    $('aquiz').textContent=quiz.map((q,i)=>(i+1)+'. '+(q[1]?'Arnaque':'Normal')+' : '+q[0]).join('\n');
+    $('porte').hidden=true;$('atelier').hidden=false;$('amdp').value='';$('amsg').textContent='';
+  }catch(e){$('amsg').textContent='Mot de passe incorrect.'}
+};
+const aller_e=v=>{n=v;try{localStorage.setItem('chasse',n)}catch(e){}enigme()};
+$('aller-e').onclick=()=>{const v=parseInt($('anum').value);if(!(v>=1&&v<=serie.length)){$('amsg2').textContent='Choisis un numéro entre 1 et '+serie.length+'.';return}aller_e(v-1);location.hash='ami'};
+$('araz').onclick=()=>{aller_e(0);$('amsg2').textContent='Chasse remise à zéro.'};
+$('aquizraz').onclick=()=>{s.k=0;s.p=0;s.r='';draw();$('amsg2').textContent='Quiz remis à zéro.'};
+$('acases').onclick=()=>{perso=[];try{localStorage.removeItem('affaires')}catch(e){}s.i=0;s.g=s.n=0;s.v='';draw();$('amsg2').textContent='Affaires ajoutées effacées.'};
+function start(d){page();if(d&&d.s){s=d.s;$('msg').value=d.msg||'';$('neuve').value=d.neuve||'';if(d.code&&d.code!==$('code').value){$('code').value=d.code;$('code').dispatchEvent(new Event('input'))}$('enigme').value=d.enigme||'';$('prix').value=d.prix||''}draw()}
+window.claude?.hot?.snapshot?.(()=>({s,msg:$('msg').value,neuve:$('neuve').value,code:$('code').value,enigme:$('enigme').value,prix:$('prix').value}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 </script>
 </body>
